@@ -1,0 +1,271 @@
+\NeedsTeXFormat{LaTeX2e}[2000/06/01]
+\ProvidesPackage{vp}[2023/09/02 v1.0]
+\RequirePackage{fancyhdr,color,xcolor,hyphenat,xltxtra,polyglossia,float,datetime,verse,multicol,wrapfig}
+\RequirePackage[plainpages=false,
+                hyperfootnotes=false,
+                pdfpagelabels,
+                colorlinks,
+                linkcolor=blue,%
+                anchorcolor=black,
+                citecolor=black,
+                filecolor=black,
+                menucolor=black,
+                pagecolor=black,
+                urlcolor=blue]{hyperref}
+
+\AtBeginDocument{%
+\hypersetup{%
+  pdftitle={Час Быка},%
+  pdfauthor={Иван Ефремов},%
+  pdfcreator={Bibles.org.uk типографская среда на базе TeX Live 2023},%
+  pdfsubject={научно-фантастический роман},%
+  pdfkeywords={фантастика,истина,история,религия},%
+  pdflang={Russian},%
+  pdfcreationdate={D:20230905133700Z},%
+  pdfmoddate={D:\pdfdate-00'00'}%
+}%
+}
+
+\RequirePackage[Conny]{fncychap}
+\let\origDOTIS\DOTIS
+\let\origDOCH\DOCH
+\renewcommand{\DOCH}{\centering\includegraphics[width=0.5\columnwidth]{images/chap\thechapter .jpg}\\\origDOCH}
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+\newcommand{\ltitle}[1]{\noindent\ltitlefont#1\\[1ex]}
+\newcommand{\litem}[2]{{\litemtitlefont#1}\\{\litemnamefont#2}\\[1ex]}
+
+% conditional markup tuning
+\def\tunemarkuptag#1{\@namedef{tune@markup@#1}{}}
+\def\tunemarkup#1#2{\@ifundefined{tune@markup@#1}{}{#2}}
+\def\tunemarkuptwo#1#2#3{\@ifundefined{tune@markup@#1}{#3}{#2}}
+
+% various page sizes
+%\tunemarkuptag{pgnexus10}
+%\tunemarkuptag{pga5}
+%\tunemarkuptag{pgkoboaurahd}
+\tunemarkuptag{pgauraone}
+
+% various font families
+\tunemarkuptag{garamond}
+
+% enable illustrations
+% \tunemarkuptag{pictures}
+
+% Google Nexus 10 (or any Android 10" colour device)
+\tunemarkup{pgnexus10}{\RequirePackage[dvips,headheight=30pt,headsep=8pt,vmargin={0.3in,0.2in},hmargin={0.1in},twoside=false,papersize={135.0mm,216mm}]{geometry}}
+
+% A5 paper for printing
+\tunemarkup{pga5}{\RequirePackage[dvips,headheight=20pt,headsep=10pt,vmargin={0.5in},hmargin={0.5in},twoside=true,papersize={14.81cm,20.99cm}]{geometry}}
+
+% Kobo Aura One 8"
+\tunemarkup{pgauraone}{\RequirePackage[dvips,headheight=19pt,headsep=4pt,vmargin={0.25in,0.25in},hmargin={0.07in},twoside=false,papersize={118.0mm,158.0mm}]{geometry}}
+
+\setdefaultlanguage{russian}
+
+\tunemarkup{garamond}{%
+\def\mainfontname{Garamond Premier Pro}
+\def\titlefontname{a_AntiqueGr}
+\def\subtitlefontname{Garamond Premier Pro Semibold Display}
+\def\mdheadingfont{Garamond Premier Pro Medium Caption}
+\def\headingfont{Garamond Premier Pro Semibold Caption}
+\def\chinesefontname{Code2000}
+}
+
+\setmainfont[Mapping=tex-text]{\mainfontname}
+\newfontfamily\libertinefont[Mapping=tex-text]{Linux Libertine O}
+\newcommand{\tux}{{\libertinefont ^^^^e000}}
+\newfontfamily\titlefont[LetterSpace=3.0,WordSpace=2.0,Mapping=tex-text]{\titlefontname}
+\newfontfamily\subtitlefont[LetterSpace=3.0,WordSpace=2.0,Mapping=tex-text]{\subtitlefontname}
+\newfontfamily\chinesefont[LetterSpace=4.0,WordSpace=4.0,Mapping=tex-text]{\chinesefontname}
+
+\newcommand{\textchinese}[1]{{\chinesefont#1}}
+\newcommand*{\bibemph}[1]{\emph{#1}}
+\newcommand{\clp}{\clearpage{\pagestyle{empty}\cleardoublepage}}
+\newcommand{\vsetoff}{\vspace*{1ex}}%
+
+\protected\def\bib@raise@anchor#1{%
+  \ifhmode
+    \iftrue
+      \Hy@raisedlink{#1}%
+    \else
+      \vadjust pre{%
+        %\smash{#1}%
+        \@ovri\dp\strutbox \kern-\@ovri
+        \setbox\z@\hb@xt@\hsize{#1}%
+        \ht\z@\z@ \dp\z@\@ovri \box\z@
+        \kern\z@
+      }%
+    \fi
+  \else#1\fi
+}
+
+% vine leaves
+\def\hr{j}
+\def\hhr{k}
+\def\hhhr{l}
+\def\hhhhr{i}
+\def\hl{j}
+\def\hhl{k}
+\def\hhhl{l}
+\def\hhhhl{i}
+\def\topplank{fghe}
+\def\botplank{ghef}
+\def\topl{a}
+\def\topprer{f}
+\def\topr{b}
+\def\botl{c}
+\def\botprer{g}
+\def\botr{d}
+
+\def\mytoday{{\ddmmyyyydate\today}}
+
+\newcommand{\titleframe}{%
+\begingroup
+\tunemarkup{pgnexus10}{%
+\setlength{\unitlength}{13.2pt}%
+\fontsize{\unitlength}{\unitlength}\usefont{U}{webo}{xl}{n}
+   \begin{picture}(0,0)(1.0,-44.0)%
+     \color{myblue}
+     % top left corner
+     \put(0,0){\topl}
+     % top plank
+     \multiput(1.2,0)(4.8,0){5}{\topplank}
+     % top right corner
+     \put(25.2,0){\topprer}
+     \put(26.4,0){\topr}
+     % right plank
+     \multiput(26.3,-1.2)(0,-4.7){9}{\hr}
+     \multiput(26.3,-2.4)(0,-4.7){9}{\hhr}
+     \multiput(26.3,-3.6)(0,-4.7){9}{\hhhr}
+     \multiput(26.3,-4.8)(0,-4.7){9}{\hhhhr}
+     % left plank
+     \multiput(0,-1.2)(0,-4.7){9}{\hhhhl}
+     \multiput(0,-2.4)(0,-4.7){9}{\hl}
+     \multiput(0,-3.6)(0,-4.7){9}{\hhl}
+     \multiput(0,-4.8)(0,-4.7){9}{\hhhl}
+     % bottom left corner
+     \put(0,-43.6){\botl}
+     % bottom plank
+     \multiput(1.2,-43.6)(4.8,0){5}{\botplank}
+     % bottom right corner
+     \put(25.2,-43.6){\botprer}
+     \put(26.4,-43.6){\botr}
+   \end{picture}%
+}%
+\tunemarkup{pgauraone}{%
+\setlength{\unitlength}{7.5pt}%
+\fontsize{\unitlength}{\unitlength}\usefont{U}{webo}{xl}{n}
+   \begin{picture}(0,0)(1.6,-56.0)%
+     % top left corner
+     \put(0,0){\topl}
+     % top plank
+     \multiput(1,0)(4,0){10}{\topplank}
+     % top right corner
+     \put(41,0){\topprer}
+     \put(42,0){\topr}
+     % right plank
+     \multiput(42,-1)(0,-4){14}{\hr}
+     \multiput(42,-2)(0,-4){14}{\hhr}
+     \multiput(42,-3)(0,-4){14}{\hhhr}
+     \multiput(42,-4)(0,-4){14}{\hhhhr}
+     % left plank
+     \multiput(0,-1)(0,-4){14}{\hhhhl}
+     \multiput(0,-2)(0,-4){14}{\hl}
+     \multiput(0,-3)(0,-4){14}{\hhl}
+     \multiput(0,-4)(0,-4){14}{\hhhl}
+     % bottom left corner
+     \put(0,-57){\botl}
+     % bottom plank
+     \multiput(1,-57)(4,0){10}{\botplank}
+     % bottom right corner
+     \put(41,-57){\botprer}
+     \put(42,-57){\botr}
+   \end{picture}%
+}%
+\endgroup
+}
+
+\DeclareTextAccent{\'}{\encodingdefault}{180}
+
+\setlength{\columnsep}{3.5mm}
+\setlength\parindent{14\p@}
+
+\fancyhead[RO]{\thepage}
+\fancyhead[LE]{\thepage}
+\fancyfoot{}
+\definecolor{myblue}{rgb}{0.0, 0.3, 0.6}
+
+\tunemarkup{pgnexus10}{%
+\newcommand{\titlesepbig}{{\usefont{U}{webo}{xl}{n}\LARGE\textcolor{myblue}{ahb}}}
+\newcommand{\ltitlefont}{\Large\bfseries}
+\newcommand{\litemtitlefont}{\large\bfseries}
+\newcommand{\litemnamefont}{\large\mdseries}
+\newcommand{\titlefontsize}{\fontsize{32}{34}\selectfont}
+\newcommand{\subtitlefontsize}{\fontsize{19}{21}\selectfont}
+\newcommand{\introfontsize}{\fontsize{16}{19}\selectfont}
+\newcommand{\mainfontsize}{\fontsize{16}{19}\selectfont}
+\newcommand{\mainfontsizehr}{16/19}
+\renewcommand{\footnotesize}{\large}
+\tolerance=900
+}
+
+\tunemarkup{pgauraone}{%
+\newcommand{\titlesepbig}{{\usefont{U}{webo}{xl}{n}\LARGE\textcolor{myblue}{ahb}}}
+\newcommand{\ltitlefont}{\Large\bfseries}
+\newcommand{\litemtitlefont}{\large\bfseries}
+\newcommand{\litemnamefont}{\large\mdseries}
+\newcommand{\titlefontsize}{\fontsize{32}{34}\selectfont}
+\newcommand{\subtitlefontsize}{\fontsize{19}{21}\selectfont}
+\newcommand{\introfontsize}{\fontsize{17}{18}\selectfont}
+\newcommand{\mainfontsize}{\fontsize{18}{20}\selectfont}
+\newcommand{\mainfontsizehr}{18/20}
+\renewcommand{\footnotesize}{\large}
+\tolerance=9000
+}
+
+\tunemarkup{pga5}{%
+\newcommand{\titlesepbig}{{\usefont{U}{webo}{xl}{n}\LARGE\textcolor{myblue}{ahb}}}
+\newcommand{\ltitlefont}{\Large\bfseries}
+\newcommand{\litemtitlefont}{\large\bfseries}
+\newcommand{\litemnamefont}{\normalsize\mdseries}
+\newcommand{\titlefontsize}{\fontsize{32}{34}\selectfont}
+\newcommand{\subtitlefontsize}{\fontsize{19}{21}\selectfont}
+\newcommand{\introfontsize}{\fontsize{15}{17}\selectfont}
+\newcommand{\mainfontsize}{\fontsize{15}{17}\selectfont}
+\newcommand{\mainfontsizehr}{15/17}
+\renewcommand{\footnotesize}{\large}
+\tolerance=900
+}
+
+\begin{hyphenrules}{russian}
+\hyphenation{%
+ра-зум
+ис-то-ри-че-с-кую
+не-у-дач
+ог-ра-б-лен-ной
+ма-р-к-си-з-ма
+ос-но-во-по-ло-ж-ни-ков
+ди-с-ци-п-ли-ни-ро-ван-но-с-ти
+ут-ве-р-ж-да-ет
+ос-ла-б-ло
+не-у-с-т-ро-ен-ной
+не-бо-ль-шой
+не-ви-ди-мое
+не-ко-то-рых
+сле-по-ты
+обо-га-щён-ный
+от-го-ло-сок
+ци-ви-ли-за-ций
+брас-ле-том
+рав-ня-лась
+оши-б-ка
+пло-т-но-с-ти
+пре-ж-де
+не-о-бы-к-но-вен-но
+не-с-ко-ль-ко
+пре-до-с-то-ро-ж-ность
+не-п-ри-ме-т-ных
+пре-д-чу-в-с-т-вие
+}
+\end{hyphenrules}

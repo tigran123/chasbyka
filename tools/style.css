@@ -1,0 +1,50 @@
+@font-face {
+    font-family: Epigraph;
+    src: url(epigraph.otf);
+}
+body { margin: 0 3%; }
+p { margin: 0; text-align: justify; text-indent: 1.2em; hyphens: auto; }
+h1, h2 { text-align: center; font-size: 1.2em; margin: 1em 0; break-after: avoid; }
+h2 { font-size: 1em; }
+h1 span { display: block; }
+h1 .line0 { font-size: .85em; margin-bottom: .4em; letter-spacing: .06em; }
+h1 + p, hr + p, blockquote + p { text-indent: 0; }
+.cover { margin: 0; text-align: center; }
+.cover img, figure img { max-width: 100%; max-height: 95vh; }
+figure { text-align: center; margin: 1em auto; break-inside: avoid; }
+.opener { width: 55%; break-after: avoid; }
+.opener img, .logo img, .strip img { width: 100%; }
+.plate { clear: both; }
+.strip { float: right; width: 30%; margin: .5em 0 .5em 1em; }
+.strip img { max-height: 82vh; width: auto; }
+@media (max-width: 26em) {
+    .strip { float: none; margin: 1em auto; width: 55%; }
+}
+@media (min-width: 40em) {
+    .opener { width: 45%; }
+    body { margin: 0 6%; }
+}
+.title h1 { margin-top: 12%; }
+.title .line1 { font-size: 1.7em; margin: .6em 0; }
+.title .line2 { font-style: italic; font-weight: normal; font-size: .85em; }
+.logo { width: 18%; margin: 12% auto; }
+.title p { text-align: center; text-indent: 0; font-size: .9em; margin: .6em 0; }
+nav ol { list-style: none; padding: 0; }
+nav li { margin: .4em 0; font-size: .92em; }
+nav a { text-decoration: none; color: inherit; }
+.cast p { text-align: left; text-indent: 0; margin-bottom: .7em; break-inside: avoid; }
+.cast strong { font-weight: normal; font-style: italic; }
+.poem { font-style: italic; margin: 1em 0 1em 8%; break-inside: avoid; }
+.poem p { text-align: left; padding-left: 1em; text-indent: -1em; hyphens: none; }
+.epigraph { margin: 1em 5%; break-inside: avoid; }
+.epigraph p { text-indent: 0; text-align: center; font-style: italic; }
+.epigraph .poem { margin: 0; }
+.epigraph .poem p { padding: 0; }
+.epigraph .chinese { font-family: Epigraph; font-size: 1.4em; font-style: normal; letter-spacing: .18em; }
+.epigraph .source { font-size: .9em; margin-top: .8em; }
+.author .epigraph p { text-align: right; }
+.closing { text-align: center; margin: 1.5em 0; text-indent: 0; }
+.scene { width: 20%; margin: 1.5em auto; border: none; border-top: thin solid; }
+a[role="doc-noteref"] { vertical-align: super; font-size: .72em; text-decoration: none; }
+aside { margin: 1em 0; font-size: .92em; }
+aside p { text-indent: 0; }

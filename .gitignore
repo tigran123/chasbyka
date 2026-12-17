@@ -1,0 +1,28 @@
+# Generated books and build products
+/Chas-Byka-*.epub
+/Chas-Byka-*.fb2
+/Chas-Byka-*.fb2.zip
+/Chas-Byka-*.azw3
+/chb.pdf
+/build/
+/select-book.tex
+*.aux
+*.log
+*.toc
+*.out
+*.idx
+*.ilg
+*.ind
+*.lof
+*.bibtoc
+*.fnchk
+__pycache__/
+/tools/epubcheck*/
+
+# Working copies, backups and duplicate archive of the original FB2
+/tmp/
+/images/tmp/
+/fb2/*.corrupt
+/fb2/3-Chas-Byka.fb2.zip
+*~
+*.swp
