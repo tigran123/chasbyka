@@ -41,10 +41,13 @@
 \def\tunemarkuptwo#1#2#3{\@ifundefined{tune@markup@#1}{#3}{#2}}
 
 % various page sizes
-%\tunemarkuptag{pgnexus10}
+\ifdefined\chbtablet
+\tunemarkuptag{pgnexus10}
+\else
+\tunemarkuptag{pgauraone}
+\fi
 %\tunemarkuptag{pga5}
 %\tunemarkuptag{pgkoboaurahd}
-\tunemarkuptag{pgauraone}
 
 % various font families
 \tunemarkuptag{garamond}

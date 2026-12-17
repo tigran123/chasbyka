@@ -1,6 +1,8 @@
 \documentclass{book}
 \usepackage{chb}
-\input select-book
+\ifdefined\chbtablet\else
+  \input{select-book.tex}
+\fi
 \begin{document}
 \pagenumbering{arabic}
 \pagestyle{empty}

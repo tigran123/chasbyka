@@ -4,13 +4,15 @@ Run these commands in the directory containing `chb.tex`.
 
 | Command | Result |
 | --- | --- |
+| `make` | Builds the 8-inch `chb.pdf` |
+| `make tablet` | Builds `Chas-Byka-2026-10in.pdf` in two XeLaTeX passes with separate auxiliary files |
 | `make ebooks` | Builds `Chas-Byka-2026.fb2`, `.fb2.zip` and `.epub` |
 | `make fb2` | Builds the plain and zipped FictionBook files |
 | `make epub` | Builds the EPUB using the plain FB2 as the intermediate file |
 | `make check` | Checks the archive, FB2 schema, text, images, notes, reading order and EPUBCheck results |
 | `make check-koreader` | Opens all three files in desktop KOReader, checks the contents and note links, and opens the first popup |
 
-Edit the LaTeX under `tex/` and rebuild. The files under `fb2/` are source material from the earlier edition. The build leaves them alone. Plain `make` still produces the PDF.
+Edit the LaTeX under `tex/` and rebuild. The files under `fb2/` are source material from the earlier edition. The build leaves them alone. The plain FB2 remains a local intermediate. The release offers FB2.ZIP, EPUB and both PDFs. The release filename for `chb.pdf` is `Chas-Byka-2026-8in.pdf`.
 
 ## How the conversion works
 

@@ -4,7 +4,9 @@
 
 [Скачать издание 2026 года](https://github.com/tigran123/chasbyka/releases/tag/2026)
 
-Для чтения в KOReader подойдут EPUB, FB2 и FB2.ZIP. В EPUB сохранено обтекание узких иллюстраций текстом. В FB2 оформление выбирает программа для чтения. PDF свёрстан для восьмидюймового экрана.
+Для чтения в KOReader подойдут [EPUB](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026.epub) и [FB2.ZIP](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026.fb2.zip). Архив можно открыть прямо в KOReader. В EPUB текст обтекает узкие иллюстрации.
+
+Для чтения с фиксированной вёрсткой выберите PDF под размер экрана — [электронная книга 8″](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026-8in.pdf) или [планшет 10″](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026-10in.pdf).
 
 ## Исходные файлы
 
@@ -19,7 +21,8 @@
 
 | Команда | Результат |
 | --- | --- |
-| `make` | PDF с фиксированной вёрсткой |
+| `make` | PDF для экрана 8″ (118 × 158 мм) |
+| `make tablet` | PDF для экрана 10″ (135 × 216 мм) |
 | `make ebooks` | EPUB, FB2 и FB2.ZIP |
 | `make check` | Сверка текста, иллюстраций и примечаний, проверка FB2 по схеме и запуск EPUBCheck |
 | `make check-koreader` | Открытие всех трёх электронных книг в отдельных временных профилях KOReader |
