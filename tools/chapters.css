@@ -1,0 +1,32 @@
+/* The FB2 title contains three paragraphs. EPUB uses a figure and two heading lines. */
+section[id^="ch"] > title > p:first-child,
+.chapter .opener {
+    text-align: center;
+    margin: 0 0 .34em;
+    padding-bottom: .42em;
+    border-bottom: .24em solid;
+}
+section[id^="ch"] > title > p:first-child image,
+.chapter .opener img {
+    max-width: 50%;
+    max-height: 40vh;
+}
+section[id^="ch"] > title > p:nth-child(2),
+.chapter .line0 {
+    font-weight: bold;
+    font-style: italic;
+    border-top: .07em solid;
+    border-bottom: .07em solid;
+    padding: .3em 0;
+    margin-bottom: .45em;
+}
+section[id^="ch"] > title > p:last-child,
+.chapter .line1 {
+    font-size: 1.14em;
+    font-weight: normal;
+    margin-bottom: 1.2em;
+}
+@media (orientation: landscape) {
+    section[id^="ch"] > title > p:first-child image,
+    .chapter .opener img { max-height: 26vh; }
+}

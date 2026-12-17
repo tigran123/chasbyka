@@ -60,7 +60,7 @@ build/epigraph.otf: $(CJK_FONT) tex/text.tex
 	mkdir -p build
 	python3 -m fontTools.subset "$<" --font-number=3 --text="$$(sed -n 's/^\\textchinese{\([^}]*\)}.*/\1/p' tex/text.tex)" --name-IDs='*' --output-file=$@
 
-$(EBOOK).fb2: $(SOURCES) tools/tex2fb2.py $(wildcard tools/schema/*.xsd) build/cover.jpg
+$(EBOOK).fb2: $(SOURCES) tools/tex2fb2.py tools/chapters.css $(wildcard tools/schema/*.xsd) build/cover.jpg
 	python3 tools/tex2fb2.py $@
 
 $(EBOOK).fb2.zip: $(EBOOK).fb2

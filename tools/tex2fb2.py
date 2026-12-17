@@ -88,6 +88,7 @@ def jpg(name):
 class Book:
     def __init__(self):
         self.root = ET.Element('FictionBook', nsmap={None: FB, 'l': XLINK})
+        sub(self.root, 'stylesheet', '\n' + Path('tools/chapters.css').read_text(), type='text/css')
         self.desc = sub(self.root, 'description')
         self.body = sub(self.root, 'body')
         self.notes = sub(self.root, 'body', name='notes')
@@ -200,7 +201,11 @@ class Book:
                 number = ROMAN[self.chapter]
                 self.chapter += 1
                 section = self.section('ch' + str(self.chapter), 'ГЛАВА ' + number, title)
-                self.image(section, 'chap' + number + '.jpg', title)
+                # FB2 requires the title first. An inline image in its own title
+                # paragraph travels with the chapter when navigating via the TOC.
+                art = ET.Element('p')
+                self.image(art, 'chap' + number + '.jpg', '')
+                section.find('title').insert(0, art)
         elif match := re.search(GRAPHIC, line):
             if line.startswith(r'\begin{figure}') or line.startswith(r'\begin{wrapfigure}'):
                 self.image(self.section_node, match[1], 'Иллюстрация к роману')

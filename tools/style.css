@@ -14,6 +14,11 @@ h1 + p, hr + p, blockquote + p { text-indent: 0; }
 figure { text-align: center; margin: 1em auto; break-inside: avoid; }
 .opener { width: 55%; break-after: avoid; }
 .opener img, .logo img, .strip img { width: 100%; }
+.chapter .opener { width: auto; page-break-after: avoid; }
+.chapter .opener img { width: auto; }
+.chapter h1 { font-size: 1.1em; margin: 0; page-break-inside: avoid; page-break-after: avoid; }
+.chapter h1 .line0 { font-size: 1em; letter-spacing: normal; }
+.chapter h1 + p { text-indent: 1.2em; }
 .plate { clear: both; }
 .strip { float: right; width: 30%; margin: .5em 0 .5em 1em; }
 .strip img { max-height: 82vh; width: auto; }
@@ -47,4 +52,6 @@ nav a { text-decoration: none; color: inherit; }
 .scene { width: 20%; margin: 1.5em auto; border: none; border-top: thin solid; }
 a[role="doc-noteref"] { vertical-align: super; font-size: .72em; text-decoration: none; }
 aside { margin: 1em 0; font-size: .92em; }
-aside p { text-indent: 0; }
+aside a { margin-right: .4em; }
+aside p { display: inline; text-indent: 0; }
+.chapter .poem + p { orphans: 2; }

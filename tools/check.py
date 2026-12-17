@@ -79,7 +79,10 @@ def check(base):
             body = page(key)
             assert [i.get('src') for i in body.iter('img')] == [
                 'images/' + i.get(HREF)[1:] for i in s.iter('image')]
-            assert [p.text for p in s.find('title')] == list(body.find('.//h1').itertext())
+            assert [p.text for p in s.find('title') if p.text] == list(body.find('.//h1').itertext())
+            if key.startswith('ch'):
+                assert s.find('title/p[1]/image') is not None
+                assert [e.tag for e in body.find('section')[:2]] == ['figure', 'h1']
             for a in s.iter('a'):
                 a.text = notes[a.get(HREF)[1:]]
             for a in body.iter('a'):

@@ -86,23 +86,29 @@ def block(parent, node):
         raise ValueError(node.tag)
 
 
+def heading_lines(section):
+    return [p.text for p in section.find('title') if p.text]
+
+
 def render(section, label):
     key = section.get('id')
     html, body = document(label)
-    container = styled(body, 'section', key)
+    container = styled(body, 'section', 'chapter' if key.startswith('ch') else key)
     heading = section.find('title')
-    opener = heading.getnext()
-    if key in ('prolog', 'author'):
-        opener = opener.getnext()
-    if key != 'cast' and key != 'title':
+    opener = None
+    if key.startswith('ch'):
+        figure(container, heading.find('p/image'), 'opener')
+    elif key in ('prolog', 'author', 'epilog'):
+        opener = section.find('image')
         figure(container, opener, 'opener')
     h = sub(container, 'h1')
-    for i, part in enumerate(heading):
-        styled(h, 'span', 'line' + str(i), part.text)
+    for i, line in enumerate(heading_lines(section)):
+        styled(h, 'span', 'line' + str(i), line)
     if key == 'title':
+        opener = section.find('image')
         figure(container, opener, 'logo')
     for node in section:
-        if node is heading or (node is opener and key != 'cast'):
+        if node is heading or node is opener:
             continue
         block(container, node)
     return html
@@ -143,7 +149,8 @@ def package(fb, archive):
     archive.writestr('mimetype', 'application/epub+zip', compress_type=ZIP_STORED)
     archive.writestr('META-INF/container.xml', CONTAINER)
     archive.write('tools/OFL.txt', 'META-INF/OFL.txt')
-    resource('css', 'style.css', 'text/css', Path('tools/style.css').read_bytes())
+    css = Path('tools/style.css').read_text() + fb.findtext('stylesheet')
+    resource('css', 'style.css', 'text/css', css.encode())
     resource('cjk', 'epigraph.otf', 'font/otf', Path('build/epigraph.otf').read_bytes())
     for node in fb.findall('binary'):
         name = node.get('id')
@@ -158,7 +165,7 @@ def package(fb, archive):
     page('cover', html)
 
     sections = fb.find('body').findall('section')
-    contents = {s.get('id'): ' '.join(p.text for p in s.find('title')) for s in sections}
+    contents = {s.get('id'): ' '.join(heading_lines(s)) for s in sections}
     contents['title'] = 'Титульный лист'
     contents['notes'] = fb.findtext('body[@name="notes"]/title/p')
     page('title', render(sections[0], contents['title']))

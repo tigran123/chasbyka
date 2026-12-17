@@ -16,6 +16,7 @@ This is Tigran Aivazian’s edition of Ivan Yefremov’s Russian novel. The work
 - `make ebooks` builds readable, indented FB2, FB2.ZIP and EPUB. Keep Base64 wrapped at 76 characters. `tools/tex2fb2.py` builds the FB2. `tools/fb2epub.py` uses it as the input for EPUB. Keep the body font selectable.
 - Run `make check` and `make check-koreader`. The second command uses temporary desktop KOReader profiles, opens the plain and zipped FB2 and EPUB, checks the chapters and footnote targets, and exercises the first popup. The baseline is 13 numbered chapters, 30 notes and 28 images including the cover. The word comparison excludes the adapted front matter and headings. Inspect actual rendered pages after layout changes.
 - The main reading app is KOReader. Check the chapter illustration, chapter number, title and first lines together. Chapter II starts with a poem and a note. Also inspect the prologue’s Chinese epigraph, cast list and a narrow illustration amid the text. Screen size, font settings and user styles affect pagination.
+- Chapter styling lives in `tools/chapters.css`. FB2 embeds the CSS and puts the illustration inside the first paragraph of the chapter title. EPUB reuses this CSS alongside `tools/style.css` and places the figure before the heading. Keep the title text searchable and the image out of the table of contents.
 
 ## GitHub
 

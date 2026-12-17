@@ -8,7 +8,7 @@ UIManager:scheduleIn(1, function()
     for _, entry in ipairs(doc:getToc()) do
         if entry.title == "ОТ АВТОРА" then first_page = entry.page end
         if entry.title == "Примечания" then notes_page = entry.page end
-        if entry.title:find("^ГЛАВА ") then chapters = chapters + 1 end
+        if entry.title:find("^%s*ГЛАВА ") then chapters = chapters + 1 end
     end
     assert(first_page and notes_page and chapters == 13, "Incomplete contents")
     local first, first_link_page

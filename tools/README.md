@@ -20,6 +20,8 @@ Edit the LaTeX under `tex/` and rebuild. The files under `fb2/` are source mater
 
 `fb2epub.py` reads the generated FB2. It adds the stylesheet, chapter navigation, links back from notes and a subset of Noto Serif CJK TC for the Chinese epigraph. Readers choose the body font. The FB2 uses the device's own Chinese fonts.
 
+The 13 numbered chapters use [chapters.css](chapters.css) in both formats. In FB2 the first paragraph of the title contains the picture, followed by the chapter number and name in two text paragraphs. In EPUB the picture precedes the heading. The converters keep it out of the navigation labels. The image fits within half the text width and 40% of the viewport height (26% in landscape). Readers that ignore the embedded stylesheet choose their own image size. The amount of opening text that fits depends on font and screen settings.
+
 `check.py` compares word sequences from the preface, cast list, epigraph, novel and notes with the LaTeX, inserting each note at its reference. It checks section headings separately between formats. The word comparison excludes the adapted title page and colophon. It does not proofread punctuation or check the historical editions.
 
 ## Dependencies
