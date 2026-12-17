@@ -8,6 +8,14 @@
 
 Для чтения с фиксированной вёрсткой выберите PDF под размер экрана — [электронная книга 8″](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026-8in.pdf) или [планшет 10″](https://github.com/tigran123/chasbyka/releases/download/2026/Chas-Byka-2026-10in.pdf).
 
+## Страницы издания
+
+| PDF · Начало главы I | EPUB · Глава II, стихи и примечание | EPUB · Над Тормансом |
+| :---: | :---: | :---: |
+| [![Иллюстрация и заголовок «Миф о планете Торманс»](docs/screenshots/pdf-chapter-1.png)](docs/screenshots/pdf-chapter-1.png) | [![Глава «По краю бездны» со стихами Николая Гумилёва и сноской](docs/screenshots/epub-chapter-2.png)](docs/screenshots/epub-chapter-2.png) | [![Текст огибает иллюстрацию у правого поля](docs/screenshots/epub-tormans.png)](docs/screenshots/epub-tormans.png) |
+
+Первая страница показана по восьмидюймовому PDF. Два снимка EPUB сделаны в KOReader. Нажмите на изображение, чтобы рассмотреть его в полном размере.
+
 ## Исходные файлы
 
 Правки вносятся в файлы LaTeX в каталоге [tex](tex/). Порядок их подключения задан в [chb.tex](chb.tex), настройки вёрстки и выбор размера страницы находятся в [chb.sty](chb.sty).
